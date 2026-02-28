@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices Management - ABVSTVS Admin</title>
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <h1>ABVSTVS</h1>
+                    <p>Admin Panel</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="/dashboard.html" class="nav-link">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-courses.html" class="nav-link">
+                            <span class="nav-icon">📚</span>
+                            <span class="nav-text">Courses</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-notices.html" class="nav-link active">
+                            <span class="nav-icon">📢</span>
+                            <span class="nav-text">Notices</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-certificates.html" class="nav-link">
+                            <span class="nav-icon">🏆</span>
+                            <span class="nav-text">Certificates</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/login.html" class="logout-btn">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1>Notices Management</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notices Content -->
+            <div class="notices-content">
+                <!-- Add Notice Form -->
+                <div class="form-section">
+                    <h2>Add New Notice</h2>
+                    <form id="noticeForm" class="admin-form">
+                        <div class="form-group">
+                            <label for="noticeTitle">Notice Title *</label>
+                            <input type="text" id="noticeTitle" name="noticeTitle" placeholder="Enter notice title"
+                                required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="noticeCategory">Category *</label>
+                                <select id="noticeCategory" name="noticeCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="admission">Admission</option>
+                                    <option value="examination">Examination</option>
+                                    <option value="general">General</option>
+                                    <option value="holiday">Holiday</option>
+                                    <option value="placement">Placement</option>
+                                    <option value="result">Result</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="noticePriority">Priority</label>
+                                <select id="noticePriority" name="noticePriority">
+                                    <option value="normal">Normal</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="noticeDate">Notice Date *</label>
+                                <input type="date" id="noticeDate" name="noticeDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="date" id="expiryDate" name="expiryDate">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="noticeDescription">Notice Description *</label>
+                            <textarea id="noticeDescription" name="noticeDescription" rows="8"
+                                placeholder="Enter detailed notice description" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="noticeFile">Attachment (Optional)</label>
+                            <div class="file-upload">
+                                <input type="file" id="noticeFile" name="noticeFile"
+                                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                                <label for="noticeFile" class="file-label">
+                                    <span class="upload-icon">📁</span>
+                                    <span class="upload-text">Choose file or drag and drop</span>
+                                    <span class="upload-hint">Supported formats: PDF, DOC, DOCX, JPG, PNG (Max size:
+                                        5MB)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="noticeStatus">Notice Status</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="noticeStatus" value="published" checked>
+                                    <span class="radio-checkmark"></span>
+                                    Published
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="noticeStatus" value="draft">
+                                    <span class="radio-checkmark"></span>
+                                    Draft
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="noticeStatus" value="scheduled">
+                                    <span class="radio-checkmark"></span>
+                                    Scheduled
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="sendEmail" name="sendEmail">
+                                <span class="checkmark"></span>
+                                Send email notification to all students
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="displayOnHomepage" name="displayOnHomepage" checked>
+                                <span class="checkmark"></span>
+                                Display on homepage
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Publish Notice</button>
+                            <button type="reset" class="btn btn-secondary">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Existing Notices -->
+                <div class="notices-list">
+                    <h2>Existing Notices</h2>
+                    <div class="notices-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Admission Schedule Released</td>
+                                    <td><span class="category-badge admission">Admission</span></td>
+                                    <td>15 Feb 2024</td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge published">Published</span></td>
+                                    <td>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Scholarship Application Open</td>
+                                    <td><span class="category-badge general">General</span></td>
+                                    <td>10 Feb 2024</td>
+                                    <td><span class="priority-badge normal">Normal</span></td>
+                                    <td><span class="status-badge published">Published</span></td>
+                                    <td>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Final Examination Timetable</td>
+                                    <td><span class="category-badge examination">Examination</span></td>
+                                    <td>18 Feb 2024</td>
+                                    <td><span class="priority-badge urgent">Urgent</span></td>
+                                    <td><span class="status-badge published">Published</span></td>
+                                    <td>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Holi Holiday Notice</td>
+                                    <td><span class="category-badge holiday">Holiday</span></td>
+                                    <td>25 Feb 2024</td>
+                                    <td><span class="priority-badge normal">Normal</span></td>
+                                    <td><span class="status-badge draft">Draft</span></td>
+                                    <td>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Placement Drive - IT Companies</td>
+                                    <td><span class="category-badge placement">Placement</span></td>
+                                    <td>10 Feb 2024</td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge published">Published</span></td>
+                                    <td>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+</body>
+
+</html>

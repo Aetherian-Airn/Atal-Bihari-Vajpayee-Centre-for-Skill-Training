@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ABVSTVS Admin</title>
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <h1>ABVSTVS</h1>
+                    <p>Admin Panel</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="/dashboard.html" class="nav-link active">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-courses.html" class="nav-link">
+                            <span class="nav-icon">📚</span>
+                            <span class="nav-text">Courses</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-notices.html" class="nav-link">
+                            <span class="nav-icon">📢</span>
+                            <span class="nav-text">Notices</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-certificates.html" class="nav-link">
+                            <span class="nav-icon">🏆</span>
+                            <span class="nav-text">Certificates</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/login.html" class="logout-btn">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon courses-icon">📚</div>
+                        <div class="stat-info">
+                            <h3 class="stat-number">12</h3>
+                            <p class="stat-label">Total Courses</p>
+                        </div>
+                        <div class="stat-change positive">
+                            <span>+2</span> this month
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon notices-icon">📢</div>
+                        <div class="stat-info">
+                            <h3 class="stat-number">24</h3>
+                            <p class="stat-label">Total Notices</p>
+                        </div>
+                        <div class="stat-change positive">
+                            <span>+5</span> this month
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon certificates-icon">🏆</div>
+                        <div class="stat-info">
+                            <h3 class="stat-number">156</h3>
+                            <p class="stat-label">Certificates</p>
+                        </div>
+                        <div class="stat-change positive">
+                            <span>+18</span> this month
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon students-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 class="stat-number">486</h3>
+                            <p class="stat-label">Total Students</p>
+                        </div>
+                        <div class="stat-change positive">
+                            <span>+32</span> this month
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="actions-grid">
+                        <a href="courses.html" class="action-card">
+                            <div class="action-icon">➕</div>
+                            <h3>Add New Course</h3>
+                            <p>Create a new course for students</p>
+                        </a>
+
+                        <a href="notices.html" class="action-card">
+                            <div class="action-icon">📝</div>
+                            <h3>Post Notice</h3>
+                            <p>Share important announcements</p>
+                        </a>
+
+                        <a href="certificates.html" class="action-card">
+                            <div class="action-icon">📄</div>
+                            <h3>Upload Certificate</h3>
+                            <p>Add new student certificates</p>
+                        </a>
+
+                        <a href="#" class="action-card">
+                            <div class="action-icon">📈</div>
+                            <h3>View Reports</h3>
+                            <p>Analyze institute statistics</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">📚</div>
+                            <div class="activity-content">
+                                <h4>New Course Added</h4>
+                                <p>Digital Marketing course was added to the system</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">📢</div>
+                            <div class="activity-content">
+                                <h4>Notice Posted</h4>
+                                <p>Admission schedule for 2024-25 was published</p>
+                                <span class="activity-time">5 hours ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">🏆</div>
+                            <div class="activity-content">
+                                <h4>Certificate Uploaded</h4>
+                                <p>15 certificates were uploaded for Computer Applications batch</p>
+                                <span class="activity-time">1 day ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">👥</div>
+                            <div class="activity-content">
+                                <h4>New Students Registered</h4>
+                                <p>32 new students registered for various courses</p>
+                                <span class="activity-time">2 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+</body>
+
+</html>

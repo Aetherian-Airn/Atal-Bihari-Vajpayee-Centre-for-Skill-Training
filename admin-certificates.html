@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates Management - ABVSTVS Admin</title>
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <h1>ABVSTVS</h1>
+                    <p>Admin Panel</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="/dashboard.html" class="nav-link">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-courses.html" class="nav-link">
+                            <span class="nav-icon">📚</span>
+                            <span class="nav-text">Courses</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-notices.html" class="nav-link">
+                            <span class="nav-icon">📢</span>
+                            <span class="nav-text">Notices</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-certificates.html" class="nav-link active">
+                            <span class="nav-icon">🏆</span>
+                            <span class="nav-text">Certificates</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/login.html" class="logout-btn">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1>Certificates Management</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Certificates Content -->
+            <div class="certificates-content">
+                <!-- Upload Certificate Form -->
+                <div class="form-section">
+                    <h2>Upload New Certificate</h2>
+                    <form id="certificateForm" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentName">Student Name *</label>
+                                <input type="text" id="studentName" name="studentName"
+                                    placeholder="Enter student's full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="certificateId">Certificate ID *</label>
+                                <input type="text" id="certificateId" name="certificateId"
+                                    placeholder="e.g., ABV2024CS001" required>
+                                <small>Format: ABV followed by year, course code, and serial number</small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="course">Course *</label>
+                                <select id="course" name="course" required>
+                                    <option value="">Select Course</option>
+                                    <option value="Computer Applications">Computer Applications</option>
+                                    <option value="Technical Trades">Technical Trades</option>
+                                    <option value="Business Management">Business Management</option>
+                                    <option value="Digital Marketing">Digital Marketing</option>
+                                    <option value="Healthcare Assistant">Healthcare Assistant</option>
+                                    <option value="Retail Management">Retail Management</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="completionDate">Completion Date *</label>
+                                <input type="date" id="completionDate" name="completionDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="grade">Grade/Performance</label>
+                                <select id="grade" name="grade">
+                                    <option value="">Select Grade</option>
+                                    <option value="Excellent">Excellent</option>
+                                    <option value="Very Good">Very Good</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Satisfactory">Satisfactory</option>
+                                    <option value="Pass">Pass</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="batchNumber">Batch Number</label>
+                                <input type="text" id="batchNumber" name="batchNumber" placeholder="e.g., CA2024-01">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="certificateFile">Certificate File *</label>
+                            <div class="file-upload">
+                                <input type="file" id="certificateFile" name="certificateFile"
+                                    accept=".pdf,.jpg,.jpeg,.png" required>
+                                <label for="certificateFile" class="file-label">
+                                    <span class="upload-icon">📁</span>
+                                    <span class="upload-text">Choose certificate file or drag and drop</span>
+                                    <span class="upload-hint">Supported formats: PDF, JPG, PNG (Max size: 10MB)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="remarks">Remarks</label>
+                            <textarea id="remarks" name="remarks" rows="4"
+                                placeholder="Enter any additional remarks or comments"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="sendEmail" name="sendEmail" checked>
+                                <span class="checkmark"></span>
+                                Send email notification to student
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="makeVerifiable" name="makeVerifiable" checked>
+                                <span class="checkmark"></span>
+                                Make certificate verifiable online
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Upload Certificate</button>
+                            <button type="reset" class="btn btn-secondary">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Existing Certificates -->
+                <div class="certificates-list">
+                    <h2>Uploaded Certificates</h2>
+
+                    <!-- Search and Filter -->
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" id="searchCertificates"
+                                placeholder="Search by student name or certificate ID...">
+                            <button class="search-btn">🔍</button>
+                        </div>
+                        <div class="filter-options">
+                            <select id="filterCourse">
+                                <option value="">All Courses</option>
+                                <option value="Computer Applications">Computer Applications</option>
+                                <option value="Technical Trades">Technical Trades</option>
+                                <option value="Business Management">Business Management</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Healthcare Assistant">Healthcare Assistant</option>
+                                <option value="Retail Management">Retail Management</option>
+                            </select>
+                            <select id="filterDate">
+                                <option value="">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="certificates-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Certificate ID</th>
+                                    <th>Student Name</th>
+                                    <th>Course</th>
+                                    <th>Completion Date</th>
+                                    <th>Grade</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ABV2024CS001</td>
+                                    <td>Rahul Kumar Sharma</td>
+                                    <td>Computer Applications</td>
+                                    <td>15 Jan 2024</td>
+                                    <td>Excellent</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-action view">View</button>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ABV2024TT002</td>
+                                    <td>Priya Singh</td>
+                                    <td>Technical Trades</td>
+                                    <td>20 Jan 2024</td>
+                                    <td>Very Good</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-action view">View</button>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ABV2024BM003</td>
+                                    <td>Amit Patel</td>
+                                    <td>Business Management</td>
+                                    <td>25 Jan 2024</td>
+                                    <td>Good</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-action view">View</button>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ABV2024DM004</td>
+                                    <td>Neha Gupta</td>
+                                    <td>Digital Marketing</td>
+                                    <td>10 Feb 2024</td>
+                                    <td>Excellent</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-action view">View</button>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ABV2024HA005</td>
+                                    <td>Rohit Verma</td>
+                                    <td>Healthcare Assistant</td>
+                                    <td>15 Feb 2024</td>
+                                    <td>Very Good</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-action view">View</button>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ABV2024RM006</td>
+                                    <td>Anjali Desai</td>
+                                    <td>Retail Management</td>
+                                    <td>20 Feb 2024</td>
+                                    <td>Good</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn-action view">View</button>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="page-btn">Previous</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+</body>
+
+</html>

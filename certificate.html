@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification - ABVSTVS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <!-- Admission Ticker -->
+    <div class="ticker-container">
+        <div class="ticker-content">
+            <span>📢 Admissions Open for 2024-25 | Limited Seats Available | Apply Now for Various Vocational Courses |
+                Scholarships Available | Last Date: 31st March 2024 📢</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>ABVSTVS</h1>
+                <p>Atal Bihari Vajpayee Centre for Skill Training</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="/courses.html" class="nav-link">Courses</a>
+                <a href="/notices.html" class="nav-link">Notices</a>
+                <a href="/certificate.html" class="nav-link active">Certificate</a>
+                <a href="/contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Certificate Verification</h1>
+            <p>Verify the authenticity of certificates issued by Atal Bihari Vajpayee Centre for Skill Training and
+                Vocational Studies.</p>
+        </div>
+    </section>
+
+    <!-- Certificate Verification Section -->
+    <section class="certificate-section">
+        <div class="container">
+            <div class="verification-container">
+                <div class="verification-form">
+                    <h2>Verify Certificate</h2>
+                    <p class="form-description">Enter your certificate details to verify its authenticity. This service
+                        helps employers and institutions verify certificates issued by ABVSTVS.</p>
+
+                    <form id="certificateForm">
+                        <div class="form-group">
+                            <label for="certificateId">Certificate ID *</label>
+                            <input type="text" id="certificateId" name="certificateId"
+                                placeholder="Enter your Certificate ID (e.g., ABV2024CS001)" required>
+                            <small>Enter the unique Certificate ID printed on your certificate</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentName">Student Name *</label>
+                                <input type="text" id="studentName" name="studentName"
+                                    placeholder="Enter full name as on certificate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="courseName">Course Name *</label>
+                                <select id="courseName" name="courseName" required>
+                                    <option value="">Select Course</option>
+                                    <option value="Computer Applications">Computer Applications</option>
+                                    <option value="Technical Trades">Technical Trades</option>
+                                    <option value="Business Management">Business Management</option>
+                                    <option value="Digital Marketing">Digital Marketing</option>
+                                    <option value="Healthcare Assistant">Healthcare Assistant</option>
+                                    <option value="Retail Management">Retail Management</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="completionYear">Year of Completion *</label>
+                                <input type="number" id="completionYear" name="completionYear" min="2020" max="2024"
+                                    placeholder="e.g., 2024" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mobileNumber">Mobile Number</label>
+                                <input type="tel" id="mobileNumber" name="mobileNumber"
+                                    placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Verify Certificate</button>
+                    </form>
+                </div>
+
+                <div class="verification-info">
+                    <h3>How to Verify Your Certificate</h3>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Locate Certificate ID</h4>
+                                <p>Find the unique Certificate ID printed on the bottom right corner of your
+                                    certificate.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Fill Verification Form</h4>
+                                <p>Enter the Certificate ID, your name, course details, and year of completion.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Submit and Verify</h4>
+                                <p>Click the verify button to check the authenticity of your certificate.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>📞 Need Help?</h4>
+                        <p>If you face any issues during verification, please contact our verification department:</p>
+                        <ul>
+                            <li><strong>Email:</strong> verify@abvstvs.edu.in</li>
+                            <li><strong>Phone:</strong> +91 11 2345 6790</li>
+                            <li><strong>Timings:</strong> Monday - Friday, 10:00 AM - 4:00 PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verification Result Section (Hidden by default) -->
+            <div id="verificationResult" class="verification-result" style="display: none;">
+                <h2>Verification Result</h2>
+                <div id="resultContent">
+                    <!-- Result will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Certificate Section -->
+    <section class="sample-certificate">
+        <div class="container">
+            <h2 class="section-title">Sample Certificate Layout</h2>
+            <div class="certificate-preview">
+                <div class="certificate-sample">
+                    <div class="certificate-header">
+                        <div class="institute-logo">
+                            <h3>ABVSTVS</h3>
+                            <p>Atal Bihari Vajpayee Centre for Skill Training</p>
+                        </div>
+                        <div class="certificate-title">
+                            <h4>Certificate of Completion</h4>
+                        </div>
+                    </div>
+                    <div class="certificate-body">
+                        <p class="cert-text">This is to certify that</p>
+                        <div class="student-name">STUDENT NAME</div>
+                        <p class="cert-text">has successfully completed the</p>
+                        <div class="course-name">COURSE NAME</div>
+                        <p class="cert-text">course with distinction on</p>
+                        <div class="completion-date">DATE OF COMPLETION</div>
+                    </div>
+                    <div class="certificate-footer">
+                        <div class="signature-section">
+                            <div class="signature">
+                                <div class="signature-line"></div>
+                                <p>Director Signature</p>
+                            </div>
+                            <div class="certificate-id">
+                                <p><strong>Certificate ID:</strong> ABV2024CS001</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How long does the verification process take?</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The verification process is instant. Once you submit the correct details, you will receive
+                            the verification result immediately.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What if my certificate ID is not working?</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Please ensure you have entered the correct Certificate ID. If the issue persists, contact our
+                            verification department with your certificate details.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Is this verification service free of charge?</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, the certificate verification service is completely free for students, employers, and
+                            institutions.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Can I verify certificates issued before 2020?</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we maintain records of all certificates issued. For certificates older than 2020, please
+                            contact our verification department directly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ABVSTVS</h3>
+                    <p>Atal Bihari Vajpayee Centre for Skill Training and Vocational Studies is committed to providing
+                        quality skill education to empower youth.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="notices.html">Notices</a></li>
+                        <li><a href="certificate.html">Certificate Verification</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><strong>Address:</strong> Education Complex, Sector 15, New Delhi - 110001</p>
+                    <p><strong>Phone:</strong> +91 11 2345 6789</p>
+                    <p><strong>Email:</strong> info@abvstvs.edu.in</p>
+                    <p><strong>Timings:</strong> Monday - Saturday, 9:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ABVSTVS. All rights reserved. | Designed with ❤️ for skill development</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+
+</html>

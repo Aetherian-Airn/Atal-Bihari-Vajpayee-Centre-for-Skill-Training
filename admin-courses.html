@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses Management - ABVSTVS Admin</title>
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <h1>ABVSTVS</h1>
+                    <p>Admin Panel</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="/dashboard.html" class="nav-link">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-courses.html" class="nav-link active">
+                            <span class="nav-icon">📚</span>
+                            <span class="nav-text">Courses</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-notices.html" class="nav-link">
+                            <span class="nav-icon">📢</span>
+                            <span class="nav-text">Notices</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin-certificates.html" class="nav-link">
+                            <span class="nav-icon">🏆</span>
+                            <span class="nav-text">Certificates</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/login.html" class="logout-btn">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1>Courses Management</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Courses Content -->
+            <div class="courses-content">
+                <!-- Add Course Form -->
+                <div class="form-section">
+                    <h2>Add New Course</h2>
+                    <form id="courseForm" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="courseTitle">Course Title *</label>
+                                <input type="text" id="courseTitle" name="courseTitle" placeholder="Enter course title"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="courseDuration">Duration *</label>
+                                <select id="courseDuration" name="courseDuration" required>
+                                    <option value="">Select Duration</option>
+                                    <option value="1 month">1 Month</option>
+                                    <option value="3 months">3 Months</option>
+                                    <option value="6 months">6 Months</option>
+                                    <option value="9 months">9 Months</option>
+                                    <option value="12 months">12 Months</option>
+                                    <option value="18 months">18 Months</option>
+                                    <option value="24 months">24 Months</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="courseCategory">Category *</label>
+                                <select id="courseCategory" name="courseCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="technical">Technical Trades</option>
+                                    <option value="computer">Computer Applications</option>
+                                    <option value="business">Business Management</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="digital">Digital Marketing</option>
+                                    <option value="retail">Retail Management</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="courseFee">Course Fee (₹) *</label>
+                                <input type="number" id="courseFee" name="courseFee" placeholder="Enter course fee"
+                                    min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="courseDescription">Course Description *</label>
+                            <textarea id="courseDescription" name="courseDescription" rows="6"
+                                placeholder="Enter detailed course description including modules, objectives, and outcomes"
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="courseModules">Course Modules</label>
+                            <textarea id="courseModules" name="courseModules" rows="4"
+                                placeholder="List course modules (one per line)"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="courseImage">Course Image</label>
+                            <div class="file-upload">
+                                <input type="file" id="courseImage" name="courseImage" accept="image/*">
+                                <label for="courseImage" class="file-label">
+                                    <span class="upload-icon">📁</span>
+                                    <span class="upload-text">Choose image file or drag and drop</span>
+                                    <span class="upload-hint">Supported formats: JPG, PNG, GIF (Max size: 2MB)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="courseStatus">Course Status</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="courseStatus" value="active" checked>
+                                    <span class="radio-checkmark"></span>
+                                    Active
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="courseStatus" value="inactive">
+                                    <span class="radio-checkmark"></span>
+                                    Inactive
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="courseStatus" value="draft">
+                                    <span class="radio-checkmark"></span>
+                                    Draft
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add Course</button>
+                            <button type="reset" class="btn btn-secondary">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Existing Courses -->
+                <div class="courses-list">
+                    <h2>Existing Courses</h2>
+                    <div class="courses-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Title</th>
+                                    <th>Category</th>
+                                    <th>Duration</th>
+                                    <th>Fee</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Computer Applications</td>
+                                    <td>Computer Applications</td>
+                                    <td>6 months</td>
+                                    <td>₹8,000</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Technical Trades</td>
+                                    <td>Technical Trades</td>
+                                    <td>12 months</td>
+                                    <td>₹12,000</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Business Management</td>
+                                    <td>Business Management</td>
+                                    <td>6 months</td>
+                                    <td>₹10,000</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Digital Marketing</td>
+                                    <td>Digital Marketing</td>
+                                    <td>4 months</td>
+                                    <td>₹9,000</td>
+                                    <td><span class="status-badge draft">Draft</span></td>
+                                    <td>
+                                        <button class="btn-action edit">Edit</button>
+                                        <button class="btn-action delete">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+</body>
+
+</html>
